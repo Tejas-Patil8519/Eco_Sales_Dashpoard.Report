@@ -1,0 +1,7 @@
+order_id,order_date,product,category,quantity,unit_price,unit_cost,region,revenue,profit
+1001,2026-01-03,Wireless Mouse,Accessories,2,650,390,West,1300,520
+1002,2026-01-05,Keyboard,Accessories,1,1200,720,South,1200,480
+1003,2026-01-09,Monitor,Electronics,1,9500,7600,West,9500,1900
+1004,2026-02-02,USB-C Hub,Accessories,3,1800,1050,North,5400,2250
+1005,2026-02-14,Headphones,Electronics,2,2400,1500,East,4800,1800
+1006,2026-03-01,Laptop Stand,Accessories,4,900,480,South,3600,1680

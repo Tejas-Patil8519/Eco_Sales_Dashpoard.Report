@@ -1,0 +1,5 @@
+relationship 527cc88c-eed4-4c04-8a1f-f8bad18d73ea
+	joinOnDateBehavior: datePartOnly
+	fromColumn: analysis_results.order_date
+	toColumn: LocalDateTable_52816da9-a9c2-47c4-be09-471b1a4371d7.Date
+

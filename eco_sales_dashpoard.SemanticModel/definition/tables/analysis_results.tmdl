@@ -1,0 +1,109 @@
+table analysis_results
+	lineageTag: 96dcbb1a-118e-4b98-83eb-2e33653b689b
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 51795b9c-7f02-4481-912d-01289f50d394
+		summarizeBy: sum
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ef5833a8-8746-4444-996b-3482cddcdcef
+		summarizeBy: none
+		sourceColumn: order_date
+
+		variation Variation
+			isDefault
+			relationship: 527cc88c-eed4-4c04-8a1f-f8bad18d73ea
+			defaultHierarchy: LocalDateTable_52816da9-a9c2-47c4-be09-471b1a4371d7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product
+		dataType: string
+		lineageTag: 13a8c3fe-042c-4a83-b5d2-d334f50c74b8
+		summarizeBy: none
+		sourceColumn: product
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 5866ed1a-fbf9-4122-b485-902837ff8462
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b39e6c2-c7cc-4d0a-95ef-d25f1bb0f313
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: int64
+		formatString: 0
+		lineageTag: 4200fc87-4042-4d56-a4f9-2c96c18bcb1c
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost
+		dataType: int64
+		formatString: 0
+		lineageTag: e8e2f9b3-c4b8-404d-88cc-d70b4c14b12e
+		summarizeBy: sum
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 409ab073-930e-449e-b806-4575bd198ba3
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: bfbe6ee7-4991-42fc-9e9c-f815f93073ca
+		summarizeBy: sum
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column profit
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ff9b8d9-df1f-4eae-8848-8bf000a0b645
+		summarizeBy: sum
+		sourceColumn: profit
+
+		annotation SummarizationSetBy = Automatic
+
+	partition analysis_results = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Desktop\data_analytics_projects\01_ecommerce_sales\output\analysis_results.csv"),[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", Int64.Type}, {"order_date", type date}, {"product", type text}, {"category", type text}, {"quantity", Int64.Type}, {"unit_price", Int64.Type}, {"unit_cost", Int64.Type}, {"region", type text}, {"revenue", Int64.Type}, {"profit", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
